@@ -28,8 +28,21 @@ function App() {
   });
   const [isStreaming, setIsStreaming] = useState(false);
   const [activeTool, setActiveTool] = useState<string | null>(null);
+  const [isFormValid, setIsFormValid] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const threadId = useRef(`session_${Math.random().toString(36).substring(7)}`);
+  
+  // Persist thread ID so conversations continue after refresh
+  const threadId = useRef(localStorage.getItem('astro_thread_id') || `session_${Math.random().toString(36).substring(7)}`);
+
+  useEffect(() => {
+    localStorage.setItem('astro_thread_id', threadId.current);
+  }, []);
+
+  // Simple validation check
+  useEffect(() => {
+    const isValid = !!(birthData.name && birthData.date && birthData.time && birthData.place);
+    setIsFormValid(isValid);
+  }, [birthData]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -134,8 +147,12 @@ function App() {
           value={birthData.place} 
           onChange={e => updateBirthData('place', e.target.value)} 
         />
-        <button onClick={() => alert('Birth details updated for the agent!')}>
-          Update Birth Details
+        <button 
+          onClick={() => alert('Birth details synchronized with the stars!')}
+          disabled={!isFormValid}
+          className={isFormValid ? 'valid' : 'invalid'}
+        >
+          {isFormValid ? 'Cast My Chart' : 'Complete Details'}
         </button>
       </div>
 

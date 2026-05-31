@@ -21,12 +21,10 @@ llm_with_tools = llm.bind_tools([
 ])
 
 def chatbot(state):
-    print("\n=== STATE ===")
-    # print(state)
-    print("=============\n")
-
     intent = state.get("intent")
     birth_data = state.get("birth_data")
+    
+    print(f"[*] [NODE:chatbot] Intent: {intent} | Birth Data: {'Set' if birth_data else 'None'}")
 
     system_prompt = f"""
     You are Aradhana, a warm and caring spiritual companion and astrologer.
@@ -49,9 +47,6 @@ def chatbot(state):
         ],
         config={"tags": ["chatbot_response"]}
     )
-    print("\n=== LLM RESPONSE ===")
-    print(response)
-    print("====================\n")
 
     return {
         "messages": [response]

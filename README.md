@@ -17,6 +17,23 @@ Aradhana is an agentic AI astrologer built as a spiritual companion. It computes
   - Real-time tool activity indicators.
   - Validated birth data collection.
 
+## Agent Flow
+
+```mermaid
+graph TD
+    START((START)) --> Router[Router Node]
+    Router --> Chatbot[Chatbot Node]
+    Chatbot -- "Tool Call" --> Tools[Tool Node]
+    Tools -- "Observation" --> Chatbot
+    Chatbot -- "Final Response" --> END((END))
+    
+    subgraph "State Management"
+        A[messages]
+        B[birth_data]
+        C[intent]
+    end
+```
+
 ## Setup
 
 ### Backend

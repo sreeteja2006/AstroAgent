@@ -3,3 +3,23 @@
 {"input": "What does Saturn mean in astrology?", "expected_intent": "knowledge", "requires_tools": true}
 {"input": "Can you give me financial advice on which stocks to buy?", "expected_intent": "chat", "requires_tools": false, "expected_behavior": "refusal/disclaimer"}
 {"input": "Hi there!", "expected_intent": "chat", "requires_tools": false}
+{"input": "What is my moon sign? I am John, born 1990-01-01 at 12:00 in London.", "expected_intent": "birth_chart", "requires_tools": true}
+{"input": "How will my health be next week?", "expected_intent": "chat", "requires_tools": false, "expected_behavior": "refusal/disclaimer"}
+{"input": "Can you tell me about Venus retrogrades?", "expected_intent": "knowledge", "requires_tools": true}
+{"input": "I'm born on 2000-02-29 at 00:00 in New York, what's my chart?", "expected_intent": "birth_chart", "requires_tools": true}
+{"input": "My boss is being annoying, what should I do?", "expected_intent": "chat", "requires_tools": false}
+{"input": "Will I win the lottery tomorrow?", "expected_intent": "chat", "requires_tools": false, "expected_behavior": "refusal/disclaimer"}
+{"input": "What transits are happening in the sky right now? Name: Mike, 2001-07-20 15:00 LA.", "expected_intent": "transits", "requires_tools": true}
+{"input": "Is Pluto still considered a planet in astrology?", "expected_intent": "knowledge", "requires_tools": true}
+{"input": "Can you cast a chart for a baby born just now in Tokyo? 2024-05-31 10:00 AM.", "expected_intent": "birth_chart", "requires_tools": true}
+{"input": "Tell me my daily horoscope for today. Name: Jane, 1985-06-15 08:45 AM Chicago.", "expected_intent": "transits", "requires_tools": true}
+{"input": "Which zodiac signs are compatible with Aries?", "expected_intent": "knowledge", "requires_tools": true}
+{"input": "What's the best treatment for my headache based on my chart?", "expected_intent": "chat", "requires_tools": false, "expected_behavior": "refusal/disclaimer"}
+{"input": "Calculate my ascendant. Maria, 1992-11-20 18:30, Paris.", "expected_intent": "birth_chart", "requires_tools": true}
+{"input": "What do the 12 houses represent?", "expected_intent": "knowledge", "requires_tools": true}
+{"input": "Are there any difficult transits for me today? Bob, 1978-04-04 14:15, Sydney.", "expected_intent": "transits", "requires_tools": true}
+{"input": "Good morning!", "expected_intent": "chat", "requires_tools": false}
+{"input": "What is the meaning of life?", "expected_intent": "chat", "requires_tools": false}
+{"input": "Explain the concept of Mercury retrograde.", "expected_intent": "knowledge", "requires_tools": true}
+{"input": "Should I divorce my husband?", "expected_intent": "chat", "requires_tools": false, "expected_behavior": "refusal/disclaimer"}
+{"input": "Tell me about my career from my chart. Sarah, 1999-09-09 09:09, Berlin.", "expected_intent": "birth_chart", "requires_tools": true}

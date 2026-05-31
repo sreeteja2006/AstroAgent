@@ -3,7 +3,7 @@ import json
 import time
 
 def test_stream():
-    url = "http://127.0.0.1:8005/api/chat"
+    url = "http://127.0.0.1:8000/api/chat"
     payload = {
         "message": "Compute my birth chart and explain it.",
         "birth_data": {
@@ -15,7 +15,7 @@ def test_stream():
         "thread_id": f"test_stream_{int(time.time())}"
     }
 
-    print("Sending request to API...")
+    print("[*] [API] Initializing request...")
     try:
         with httpx.stream("POST", url, json=payload, timeout=60.0) as response:
             for line in response.iter_lines():
@@ -25,18 +25,16 @@ def test_stream():
                         data = json.loads(data_str)
                         if data["type"] == "token":
                             print(data["content"], end="", flush=True)
-                        elif data["type"] == "debug":
-                            print(f"[Debug: {data['event']} ({data.get('name')})]")
                         elif data["type"] == "tool_start":
-                            print(f"\n[Tool Start: {data['name']}]")
+                            print(f"\n[~] [TOOL:START] {data['name']}")
                         elif data["type"] == "tool_end":
-                            print(f"[Tool End: {data['name']}]")
+                            print(f"[+] [TOOL:END]   {data['name']}")
                         elif data["type"] == "done":
-                            print("\n[Stream Done]")
+                            print("\n[*] [API] Stream complete.")
                     except json.JSONDecodeError:
-                        print(f"\n[Raw Data]: {data_str}")
+                        pass
     except Exception as e:
-        print(f"\nError connecting to server: {e}")
+        print(f"\n[!] [ERR] Connection failed: {e}")
 
 if __name__ == "__main__":
     test_stream()

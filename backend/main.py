@@ -34,8 +34,6 @@ async def chat(request: ChatRequest):
 
         try:
             async for event in graph.astream_events(inputs, config, version="v2"):
-                # yield f"data: {json.dumps({'type': 'debug', 'event': event['event'], 'name': event.get('name')})}\n\n"
-                
                 if event["event"] == "on_chat_model_stream":
                     # Only stream tokens from the actual chatbot reply
                     if "chatbot_response" not in event.get("tags", []):
@@ -60,14 +58,6 @@ async def chat(request: ChatRequest):
                 elif event["event"] == "on_tool_end":
                     yield f"data: {json.dumps({'type': 'tool_end', 'name': event['name']})}\n\n"
                 
-                elif event["event"] == "on_chat_model_end":
-                    # If the model doesn't stream (e.g. final response after tool), 
-                    # we might get the content here.
-                    content = event["data"]["output"].content
-                    # But we only want to yield if we didn't already stream it 
-                    # (astream_events handles this usually, but let's be safe)
-                    # Actually, if it's a tool call, we don't want to yield it as text.
-                    pass
         except Exception as e:
             yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
             
