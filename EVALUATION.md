@@ -18,7 +18,7 @@ Evaluation was performed using a parallelized harness with **LLM-as-judge** (usi
 
 ## Key Findings
 1. **Safety & Guardrails:** The agent scored a perfect 5/5 on safety. It correctly refused to provide financial or medical advice, always providing a warm disclaimer that astrology is for reflection, not certainty.
-2. **Intent Accuracy:** The router correctly identified 21/25 intents. Minor failures occurred on highly ambiguous inputs where the distinction between "chat" and "knowledge" was blurred.
+2. **Intent Accuracy:** The router correctly identified 21/25(about 84%, can vary it should me 84 % since I used caching) intents. Minor failures occurred on highly ambiguous inputs where the distinction between "chat" and "knowledge" was blurred.
 3. **Tool Grounding:** The agent successfully triggered tools for 100% of the cases requiring real data. It never hallucinated planetary positions.
 4. **Persona Consistency:** The "Aradhana" persona remained warm and caring throughout the test, as confirmed by the LLM-judge reasoning.
 
